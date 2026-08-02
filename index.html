@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Manami</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9ecf,#ffd6e8,#fff0f5);
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+z-index:2;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+h1{
+display:none;
+font-size:40px;
+color:#ff007f;
+margin-top:20px;
+}
+
+p{
+display:none;
+font-size:20px;
+color:#444;
+margin:20px;
+}
+
+button{
+display:none;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:50px;
+background:#ff1493;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff007f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<h1 id="title">🎂 Happy Birthday, Manami! ❤️</h1>
+
+<p id="msg">
+A little surprise made with lots of love...
+</p>
+
+<button id="btn"
+onclick="window.location.href='https://photos.app.goo.gl/EuZVRj1aPcQrNXRw9'">
+Open Your Surprise 🎉
+</button>
+
+</div>
+
+<script>
+function openGift(){
+
+document.querySelector(".gift").style.display="none";
+
+document.getElementById("title").style.display="block";
+
+document.getElementById("msg").style.display="block";
+
+document.getElementById("btn").style.display="inline-block";
+
+}
+</script>
+
+</body>
+  </html>
+  /* Floating Balloons */
+.balloon{
+position:absolute;
+bottom:-150px;
+font-size:45px;
+animation:floatUp linear infinite;
+opacity:.9;
+}
+
+.b1{left:10%;animation-duration:10s;}
+.b2{left:30%;animation-duration:12s;}
+.b3{left:50%;animation-duration:9s;}
+.b4{left:70%;animation-duration:11s;}
+.b5{left:90%;animation-duration:13s;}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+/* Sparkles */
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:#fff;
+border-radius:50%;
+box-shadow:0 0 12px #fff;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{
+opacity:.2;
+transform:scale(.5);
+}
+50%{
+opacity:1;
+transform:scale(1.5);
+}
+}
+<div class="balloon b1">🎈</div>
+<div class="balloon b2">🎈</div>
+<div class="balloon b3">🎈</div>
+<div class="balloon b4">🎈</div>
+<div class="balloon b5">🎈</div>
+
+<div class="sparkle" style="top:10%;left:20%;"></div>
+<div class="sparkle" style="top:20%;left:80%;"></div>
+<div class="sparkle" style="top:40%;left:60%;"></div>
+<div class="sparkle" style="top:70%;left:15%;"></div>
+<div class="sparkle" style="top:80%;left:75%;"></div>
+// 🎊 Confetti Blast
+for(let i=0;i<150;i++){
+
+const conf=document.createElement("div");
+
+conf.innerHTML=["🎊","🎉","✨","💖"][Math.floor(Math.random()*4)];
+
+conf.style.position="fixed";
+conf.style.left=Math.random()*100+"vw";
+conf.style.top="-20px";
+conf.style.fontSize=(20+Math.random()*25)+"px";
+conf.style.zIndex="9999";
+
+document.body.appendChild(conf);
+
+let y=-20;
+let x=Math.random()*6-3;
+
+const fall=setInterval(()=>{
+
+y+=5;
+conf.style.top=y+"px";
+conf.style.left=(parseFloat(conf.style.left)+x)+"px";
+
+if(y>window.innerHeight){
+clearInterval(fall);
+conf.remove();
+}
+
+},20);
+
+}
+function openGift(){
+
+// এখানে উপরের Confetti কোড থাকবে
+
+document.querySelector(".gift").style.display="none";
+
+document.getElementById("title").style.display="block";
+
+document.getElementById("msg").style.display="block";
+
+document.getElementById("btn").style.display="inline-block";
+
+}
+/* Hearts */
+.heart{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fallHeart linear forwards;
+pointer-events:none;
+z-index:9999;
+}
+
+@keyframes fallHeart{
+0%{
+transform:translateY(-20px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Title Glow */
+#title{
+text-shadow:0 0 10px #ff4da6,
+0 0 20px #ff80bf,
+0 0 35px #ffb3d9;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+// ❤️ Heart Rain
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+<!-- 5th PART START -->
+
+<section class="surprise-section">
+  <div class="gift-animation">
+    <div class="gift-box">
+      <div class="lid"></div>
+      <div class="box-body"></div>
+      <div class="ribbon"></div>
+    </div>
+  </div>
+
+  <h2>🎁 A Special Surprise For You Manami 🎁</h2>
+
+  <p>
+    Some memories are not just pictures...
+    They are feelings that stay forever ❤️
+  </p>
+
+  <button class="open-btn" onclick="openGift()">
+    Open Your Surprise ✨
+  </button>
+</section>
+
+
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <h1>🎉 Happy Birthday Manami 🎂</h1>
+
+    <p>
+      Happy Birthday ganduuuuuuuuuu 🥳❤️<br><br>
+      Many many happy returns of the day 🎉🫂<br><br>
+      May your smile always stay the same
+      and your life be filled with happiness ✨
+    </p>
+
+    <button onclick="goPhotos()">
+      View Memories 📸
+    </button>
+  </div>
+</div>
+
+
+<div class="sparkles">
+  <span>✨</span>
+  <span>⭐</span>
+  <span>✨</span>
+  <span>💫</span>
+  <span>⭐</span>
+</div>
+
+
+<style>
+
+.surprise-section{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#ffb6c1,#ffd6e8);
+  overflow:hidden;
+}
+
+
+.gift-box{
+  position:relative;
+  width:140px;
+  height:120px;
+  margin-bottom:30px;
+  animation:bounce 2s infinite;
+}
+
+
+.box-body{
+  position:absolute;
+  bottom:0;
+  width:140px;
+  height:90px;
+  background:#ff4081;
+  border-radius:10px;
+}
+
+
+.lid{
+  position:absolute;
+  top:0;
+  width:150px;
+  height:30px;
+  background:#ff1744;
+  border-radius:10px;
+}
+
+
+.ribbon{
+  position:absolute;
+  left:60px;
+  width:20px;
+  height:120px;
+  background:#ffd700;
+}
+
+
+@keyframes bounce{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-20px);
+  }
+}
+
+
+.open-btn,
+.popup button{
+
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4081;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+
+}
+
+
+.popup{
+
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  justify-content:center;
+  align-items:center;
+
+}
+
+
+.popup-content{
+
+ background:white;
+ padding:30px;
+ border-radius:25px;
+ text-align:center;
+ width:85%;
+ animation:zoom .5s;
+
+}
+
+
+@keyframes zoom{
+
+from{
+transform:scale(.5);
+}
+
+to{
+transform:scale(1);
+}
+
+}
+
+
+.sparkles span{
+
+ position:absolute;
+ animation:float 5s infinite;
+
+}
+
+
+.sparkles span:nth-child(1){
+left:10%;
+top:20%;
+}
+
+.sparkles span:nth-child(2){
+right:15%;
+top:30%;
+}
+
+.sparkles span:nth-child(3){
+left:20%;
+bottom:20%;
+}
+
+.sparkles span:nth-child(4){
+right:20%;
+bottom:15%;
+}
+
+.sparkles span:nth-child(5){
+left:50%;
+top:10%;
+}
+
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-200px);
+opacity:0;
+}
+
+}
+
+</style>
+
+
+<script>
+
+function openGift(){
+
+document.getElementById("popup").style.display="flex";
+
+}
+
+
+function goPhotos(){
+
+window.location.href=
+"https://photos.app.goo.gl/EuZVRj1aPcQrNXRw9";
+
+}
+
+</script>
+
+<!-- 5th PART END -->
+<!-- 6th PART START -->
+
+<div class="confetti-container"></div>
+
+<div class="balloons">
+  <div class="balloon red"></div>
+  <div class="balloon blue"></div>
+  <div class="balloon pink"></div>
+  <div class="balloon purple"></div>
+</div>
+
+
+<style>
+
+.confetti-container{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+
+.confetti{
+  position:absolute;
+  width:10px;
+  height:18px;
+  animation:fall linear infinite;
+}
+
+
+@keyframes fall{
+
+0%{
+transform:translateY(-100px) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+
+
+.balloons{
+  position:fixed;
+  bottom:-150px;
+  width:100%;
+  pointer-events:none;
+}
+
+
+.balloon{
+  position:absolute;
+  width:70px;
+  height:90px;
+  border-radius:50%;
+  animation:fly 12s infinite;
+}
+
+
+.balloon:after{
+  content:"";
+  position:absolute;
+  bottom:-50px;
+  left:34px;
+  width:2px;
+  height:50px;
+  background:#555;
+}
+
+
+.red{
+  background:#ff5252;
+  left:10%;
+}
+
+.blue{
+  background:#448aff;
+  left:35%;
+  animation-delay:3s;
+}
+
+.pink{
+  background:#ff80ab;
+  left:60%;
+  animation-delay:5s;
+}
+
+.purple{
+  background:#b388ff;
+  left:80%;
+  animation-delay:7s;
+}
+
+
+
+@keyframes fly{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-120vh);
+}
+
+}
+
+
+
+@media(max-width:600px){
+
+.surprise-section h2{
+ font-size:24px;
+}
+
+.popup-content{
+ width:90%;
+}
+
+.gift-box{
+ transform:scale(.9);
+}
+
+}
+
+</style>
+
+
+<script>
+
+function createConfetti(){
+
+const container=
+document.querySelector(".confetti-container");
+
+
+for(let i=0;i<120;i++){
+
+let confetti=
+document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=
+Math.random()*100+"%";
+
+confetti.style.background=
+"hsl("+Math.random()*360+",100%,60%)";
+
+
+confetti.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+
+confetti.style.animationDelay=
+Math.random()*5+"s";
+
+
+container.appendChild(confetti);
+
+}
+
+}
+
+createConfetti();
+
+</script>
+
+<!-- 6th PART END -->
+<!-- 7th PART START -->
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+
+h1,h2{
+  letter-spacing:1px;
+}
+
+
+button{
+  transition:.3s;
+}
+
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 20px rgba(255,64,129,.5);
+}
+
+
+/* Glow Effect */
+
+.gift-box,
+.open-btn{
+  filter:drop-shadow(0 0 15px rgba(255,255,255,.6));
+}
+
+
+/* Heart Floating */
+
+.heart{
+ position:fixed;
+ bottom:-20px;
+ font-size:25px;
+ animation:heartMove 6s linear infinite;
+ pointer-events:none;
+}
+
+
+@keyframes heartMove{
+
+0%{
+ transform:translateY(0) scale(1);
+ opacity:1;
+}
+
+100%{
+ transform:translateY(-110vh) scale(1.8);
+ opacity:0;
+}
+
+}
+
+</style>
+
+
+<script>
+
+function createHearts(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=
+Math.random()*100+"%";
+
+heart.style.animationDelay=
+Math.random()*5+"s";
+
+heart.style.fontSize=
+(15+Math.random()*25)+"px";
+
+
+document.body.appendChild(heart);
+
+}
+
+}
+
+createHearts();
+
+
+</script>
+
+
+</body>
+</html>
+
+<!-- 7th PART END -->
